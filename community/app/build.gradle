@@ -9,7 +9,9 @@ android {
         targetSdkVersion 34
         versionCode 238
         versionName '1.6.0-community'
-        resourceConfigurations += ['en', 'de', 'cs', 'pl', 'ru', 'it', 'zh-rCN', 'ja', 'tr', 'ar', 'es']
+        // Simplified Chinese only: no other locale folder can be packaged, so a
+        // device or system locale can never select a non-Chinese resource set.
+        resourceConfigurations += ['zh-rCN']
         buildConfigField 'boolean', 'WRATHRT_LOCAL_TEST', 'false'
         buildConfigField 'boolean', 'IMITO_FOREVER', 'true'
         buildConfigField 'boolean', 'WRATHRT_DIAGNOSTICS', 'false'

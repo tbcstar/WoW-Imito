@@ -19,21 +19,22 @@ import java.util.Map;
 /** App-owned labels only. Never changes game locale, identifiers or player text. */
 public final class ImitoLanguage {
     public static final String PREF = "imito_language";
-    public static final String[] CODES = {"en", "de", "cs", "pl", "ru", "it", "zh-CN", "ja", "tr", "ar", "es"};
-    public static final String[] NAMES = {"English", "Deutsch", "Čeština", "Polski", "Русский", "Italiano", "简体中文", "日本語", "Türkçe", "العربية", "Español"};
+    /** Simplified Chinese is the only shipped UI language; every selector reads these arrays. */
+    public static final String[] CODES = {"zh-CN"};
+    public static final String[] NAMES = {"简体中文"};
     private static final Map<String, ImitoTextCatalog> catalogs = new HashMap<>();
     private static volatile String sessionLanguage;
     private ImitoLanguage() {}
 
     public static String checked(String code) {
         for (String allowed : CODES) if (allowed.equals(code)) return code;
-        return "en";
+        return "zh-CN";
     }
     public static String selected(Context context) {
         String currentSession = sessionLanguage;
         if (currentSession != null) return currentSession;
-        try { return checked(PreferenceManager.getDefaultSharedPreferences(context).getString(PREF, "en")); }
-        catch (ClassCastException invalid) { return "en"; }
+        try { return checked(PreferenceManager.getDefaultSharedPreferences(context).getString(PREF, "zh-CN")); }
+        catch (ClassCastException invalid) { return "zh-CN"; }
     }
     /** A retained runtime process cannot reread the launcher's cached preferences.
      * Its explicit launch language is process-local; never write stale preferences

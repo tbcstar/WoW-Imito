@@ -2,7 +2,7 @@
 local E=WoWImito or ImitoLegacy
 local L={}
 E.Locale=L
-local code=(E.Display and E.Display.language) or "en"
+local code=(E.Display and E.Display.language) or "zh-CN"
 local catalog=E.LanguageCatalog or {}
 local iterate=string.gmatch or string.gfind
 local fonts={ar="Arabic",["zh-CN"]="Chinese",ja="Japanese"}
